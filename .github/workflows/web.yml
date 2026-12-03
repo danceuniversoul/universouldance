@@ -28,7 +28,7 @@ jobs:
           key: media-${{ github.sha }}
           restore-keys: media-
       - name: Zostavit
-        run: python3 zostav.py
+        run: mkdir -p .cache && python3 zostav.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
