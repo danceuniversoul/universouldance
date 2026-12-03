@@ -1,0 +1,200 @@
+# Pages CMS: čo môže Mishka na webe upravovať (app.pagescms.org).
+# Po uložení GitHub web sám zostaví a zverejní (asi 1–2 minúty).
+
+media:
+  - name: photos
+    label: Photos
+    input: img
+    output: img
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+  - name: videos
+    label: Videos
+    input: video
+    output: video
+    extensions: [mp4, mov, m4v, jpg, jpeg]
+    rename: safe
+
+components:
+  photo:
+    type: image
+    label: Photo
+    description: JPG or PNG. Big photos from the phone are fine, the website makes them smaller on its own.
+    options: { media: photos }
+  alt:
+    type: string
+    label: Photo description
+    description: What is in the picture, in a few words (for blind visitors and Google).
+  media:
+    type: file
+    label: Photo or video
+    description: A photo (JPG, PNG) or a video (MP4 or MOV from the phone, best under 30 seconds and 50 MB). Videos play on their own, without sound.
+    options: { media: photos, extensions: [jpg, jpeg, png, webp, mp4, mov, m4v] }
+
+content:
+  - name: domov
+    label: Home page
+    type: file
+    path: obsah/domov.json
+    format: json
+    fields:
+      - { name: title, label: Big headline, type: text }
+      - { name: intro, label: Line under the headline, type: text }
+      - { name: photo, component: photo, label: Main photo }
+      - { name: photo_alt, component: alt }
+      - { name: caption, label: Text under the main photo, type: string }
+      - name: featured
+        label: Big retreat box (green)
+        type: object
+        fields:
+          - { name: show, label: Show this box, type: boolean }
+          - { name: heading, label: Text, type: text }
+          - name: facts
+            label: Short facts (dates, length, place)
+            type: string
+            list: { max: 4 }
+          - { name: button, label: Button text, type: string }
+          - name: link
+            label: Button opens
+            type: select
+            options:
+              values:
+                - { value: retreat-sri-lanka.html, label: Sri Lanka retreat page }
+                - { value: retreat-slovakia.html, label: Slovakia retreat page }
+          - { name: photo, component: photo }
+          - { name: photo_alt, component: alt }
+      - name: about
+        label: About us
+        type: object
+        fields:
+          - { name: heading, label: Headline, type: text }
+          - name: people
+            label: People
+            type: object
+            list: { min: 1, max: 4, collapsible: { collapsed: true, summary: "{fields.name}" } }
+            fields:
+              - { name: name, label: Name, type: string }
+              - { name: styles, label: What they teach, type: string }
+              - { name: bio, label: Bio, type: text }
+              - { name: photo, component: photo }
+              - { name: photo_alt, component: alt }
+          - name: strip
+            label: Row of photos and videos
+            description: Best with exactly 4.
+            type: object
+            list: { min: 1, max: 4, collapsible: { collapsed: true, summary: "{index}. {fields.alt}" } }
+            fields:
+              - { name: media, component: media }
+              - { name: alt, label: Description, type: string }
+      - name: classes
+        label: Dance classes
+        description: The class times come from the danceuniversoul Google Calendar, not from here.
+        type: object
+        fields:
+          - { name: heading, label: Headline, type: text }
+          - { name: private_title, label: Private – title, type: string }
+          - { name: private_text, label: Private – text, type: text }
+          - { name: private_button, label: Private – button, type: string }
+          - { name: online_title, label: Online – title, type: string }
+          - { name: online_tag, label: Online – small label (empty = none), type: string }
+          - { name: online_text, label: Online – text, type: text }
+          - { name: video, component: media, label: Video or photo on the right }
+          - { name: video_alt, label: Description, type: string }
+      - name: retreats
+        label: Retreats
+        type: object
+        fields:
+          - { name: heading, label: Headline, type: text }
+          - name: cards
+            label: Retreat cards
+            type: object
+            list: { min: 1, max: 4, collapsible: { collapsed: true, summary: "{fields.title}" } }
+            fields:
+              - { name: title, label: Name, type: string }
+              - { name: when, label: When, type: string }
+              - { name: text, label: Short text, type: string }
+              - { name: photo, component: photo }
+              - { name: photo_alt, component: alt }
+              - name: link
+                label: Opens
+                type: select
+                options:
+                  values:
+                    - { value: retreat-sri-lanka.html, label: Sri Lanka retreat page }
+                    - { value: retreat-slovakia.html, label: Slovakia retreat page }
+      - { name: newsletter, label: Newsletter text (bottom of the page), type: string }
+
+  - name: slovakia
+    label: Slovakia retreat
+    type: file
+    path: obsah/slovakia.json
+    format: json
+    fields:
+      - { name: title, label: Title, type: string }
+      - { name: intro, label: Line under the title, type: text }
+      - { name: form_label, label: Sign-up box title, type: string }
+      - { name: button, label: Sign-up button, type: string }
+      - { name: photo, component: photo, label: Main photo }
+      - { name: photo_alt, component: alt }
+      - { name: gallery_label, label: Gallery title, type: string }
+      - name: gallery
+        label: Gallery
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{index}. {fields.alt}" } }
+        fields:
+          - { name: media, component: media }
+          - { name: alt, label: Description, type: string }
+      - { name: instagram_label, label: Instagram videos – title, type: string }
+      - name: instagram
+        label: Instagram videos
+        description: Paste the link of a public Instagram post or reel (Share → Copy link).
+        type: object
+        list: { max: 6 }
+        fields:
+          - { name: link, label: Instagram link, type: string }
+
+  - name: sri_lanka
+    label: Sri Lanka retreat
+    type: file
+    path: obsah/sri-lanka.json
+    format: json
+    fields:
+      - { name: title, label: Title, type: string }
+      - { name: intro, label: Line under the title, type: text }
+      - { name: facts_label, label: Facts box title, type: string }
+      - name: facts
+        label: Facts (dates, price…)
+        type: object
+        list: { max: 8 }
+        fields:
+          - { name: label, label: Label, type: string }
+          - { name: value, label: Value, type: string }
+      - { name: photo, component: photo, label: Main photo }
+      - { name: photo_alt, component: alt }
+      - { name: lead, label: Intro text, type: text }
+      - { name: video, component: media, label: Video next to the intro }
+      - { name: video_alt, label: Description, type: string }
+      - name: parts
+        label: Program
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{fields.when}" } }
+        fields:
+          - { name: when, label: Days, type: string }
+          - { name: heading, label: Heading, type: string }
+          - { name: text, label: Text, type: text }
+          - { name: list, label: Bullet points, type: string, list: true }
+          - { name: note, label: Small note (what's included…), type: text }
+      - { name: apply_heading, label: Application – title, type: string }
+      - { name: apply_text, label: Application – text, type: text }
+      - { name: deposit_check, label: Application – deposit checkbox text, type: text }
+
+  - name: spolocne
+    label: Contact (footer)
+    type: file
+    path: obsah/spolocne.json
+    format: json
+    fields:
+      - { name: instagram, label: Instagram profile link, type: string }
+      - { name: email, label: Email, type: string }
+      - { name: tagline, label: Footer text, type: string }
+      - { name: share_photo, component: photo, label: Photo shown when the website is shared }

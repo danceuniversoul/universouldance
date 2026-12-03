@@ -1,0 +1,23 @@
+{
+  "title": "Slovakia",
+  "intro": "Dates and program are on the way.",
+  "form_label": "Be the first to know",
+  "button": "Let me know",
+  "photo": "img/sk-3.jpg",
+  "photo_alt": "A dancer in a headstand on the wooden floor of the retreat hall",
+  "gallery_label": "Memories from the 2026 retreat",
+  "gallery": [
+    { "media": "img/sk-7.jpg", "alt": "The whole retreat group on a lawn with mountains behind" },
+    { "media": "img/sk-4.jpg", "alt": "A dancer in sunglasses among the pine trees" },
+    { "media": "img/sk-2.jpg", "alt": "Morning stretching on the grass" },
+    { "media": "img/sk-6.jpg", "alt": "Cooling off in a mountain river" },
+    { "media": "img/sk-5.jpg", "alt": "Yoga mats on the lawn below the peaks" },
+    { "media": "img/sk-1.jpg", "alt": "A mountain river below a wooden house" },
+    { "media": "img/sk-9.jpg", "alt": "Walking up a forest trail" },
+    { "media": "img/sk-10.jpg", "alt": "Friends laughing at a table at night" }
+  ],
+  "instagram_label": "Watch",
+  "instagram": [
+    { "link": "https://www.instagram.com/p/Ddt8JcgNm3F/" }
+  ]
+}

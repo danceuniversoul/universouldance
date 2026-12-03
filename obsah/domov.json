@@ -1,0 +1,74 @@
+{
+  "title": "House dance, yoga and retreats with Mishka and Rama.",
+  "intro": "Universoul is a place to move, travel and slow down together.",
+  "photo": "img/duo-blue.jpg",
+  "photo_alt": "Mishka and Rama posing on a street in front of a blue wall",
+  "caption": "Mishka and Rama.",
+  "featured": {
+    "show": true,
+    "heading": "Two weeks in Sri Lanka. We travel the island, surf, dance and then slow all the way down.",
+    "facts": ["Feb 18 to Mar 4, 2027", "14 days", "Balance Breeze Villa, Kiula"],
+    "button": "See the retreat",
+    "link": "retreat-sri-lanka.html",
+    "photo": "img/sri-lanka-1.jpg",
+    "photo_alt": "A train crossing the Nine Arch Bridge through the jungle in Ella"
+  },
+  "about": {
+    "heading": "Universoul is Mishka and Rama. Two people who dance, teach and travel, and like to bring others along.",
+    "people": [
+      {
+        "name": "Mishka",
+        "styles": "House and yoga",
+        "bio": "From Slovakia to the Bay Area, by way of five years with Brownies in Prague and a decade of partner dance. Today she teaches house and yoga, and every summer she takes a group up into the Slovak mountains for the Elevation retreat.",
+        "photo": "img/mishka-portrait.jpg",
+        "photo_alt": "Mishka"
+      },
+      {
+        "name": "Rama",
+        "styles": "House",
+        "bio": "Bay Area based, 18 years in street dance and house at the heart of it. He learned from the pioneers in New York, battled his way to the Juste Debout Finals in Paris, and has been teaching weekly classes for 13 years.",
+        "photo": "img/rama-jump.jpg",
+        "photo_alt": "Rama mid-move in front of a red roof"
+      }
+    ],
+    "strip": [
+      { "media": "img/duo-back.jpg", "alt": "Mishka and Rama back to back in a garden" },
+      { "media": "video/night-duo.mp4", "alt": "Mishka and Rama dancing together at night" },
+      { "media": "video/freestyle.mp4", "alt": "Mishka freestyling on a checkered terrace in the park" },
+      { "media": "img/mishka.jpg", "alt": "Mishka in tree pose in the studio" }
+    ]
+  },
+  "classes": {
+    "heading": "Come to a class in the studio, book a private session or dance with us online.",
+    "private_title": "Private",
+    "private_text": "One to one or a small group. Tell us what you want to work on and we'll plan it around you.",
+    "private_button": "Ask about a private class",
+    "online_title": "Online",
+    "online_tag": "Coming soon",
+    "online_text": "Recorded classes you can take at home, any time.",
+    "video": "video/class.mp4",
+    "video_alt": "A house dance class in the studio"
+  },
+  "retreats": {
+    "heading": "Travel with us. Dance, yoga, good food and time to rest.",
+    "cards": [
+      {
+        "title": "Ceylon, Sri Lanka",
+        "when": "Feb 18 to Mar 4, 2027",
+        "text": "14 days of travel, surf, dance and rest.",
+        "photo": "img/sri-lanka-2.jpg",
+        "photo_alt": "Palm trees on a red cliff above the ocean in Sri Lanka",
+        "link": "retreat-sri-lanka.html"
+      },
+      {
+        "title": "Slovakia",
+        "when": "Coming soon",
+        "text": "Dates and program on the way.",
+        "photo": "img/sk-7.jpg",
+        "photo_alt": "The retreat group on a lawn in the Slovak mountains",
+        "link": "retreat-slovakia.html"
+      }
+    ]
+  },
+  "newsletter": "New classes and retreats, straight to your inbox."
+}

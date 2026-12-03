@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Universoul</title>
+<meta name="description" content="{{ domov.title }}">
+<meta name="theme-color" content="#F9E3C7">
+<link rel="icon" href="img/ikona.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:image" content="https://universouldance.com/{{ spolocne.share_photo|url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v={{ v.css }}">
+</head>
+<body>
+<a class="skip" href="#home">Skip to content</a>
+
+<header>
+  <a class="logo" href="#home" aria-label="Universoul"></a>
+  <nav class="menu">
+    <a class="h" href="#home">Home</a>
+    <a href="#about">About us</a>
+    <a href="#classes">Dance classes</a>
+    <a href="#retreats">Retreats</a>
+  </nav>
+</header>
+
+<main id="home">
+
+  <section class="top">
+    <div>
+      <h1>{{ domov.title }}</h1>
+      <p class="note small">{{ domov.intro }}</p>
+
+      <div class="now" id="coming-up">
+        <div class="label"><span>Coming up</span><a class="u" href="#classes">All classes</a></div>
+        <p class="empty" hidden>New dates soon. <a class="u" href="book.html?class=Private%20class">Book a private class</a></p>      </div>
+    </div>
+
+    <figure class="shaped">
+      <svg class="sh sh-cypher" data-drift="-0.06" viewBox="0 0 400 400" aria-hidden="true"><circle cx="338.2" cy="258.4" r="24.0" fill="var(--teal)"/><circle cx="284.6" cy="323.8" r="24.0" fill="var(--teal)"/><circle cx="204.3" cy="349.9" r="24.0" fill="var(--teal)"/><circle cx="122.5" cy="328.4" r="24.0" fill="var(--teal)"/><circle cx="65.4" cy="266.2" r="24.0" fill="var(--teal)"/><circle cx="51.0" cy="182.9" r="24.0" fill="var(--teal)"/><circle cx="83.9" cy="105.0" r="24.0" fill="var(--teal)"/><circle cx="153.7" cy="57.3" r="24.0" fill="var(--teal)"/><circle cx="238.2" cy="54.9" r="24.0" fill="var(--teal)"/><circle cx="310.5" cy="98.6" r="24.0" fill="var(--teal)"/><circle cx="347.8" cy="174.4" r="24.0" fill="var(--teal)"/><circle cx="200.0" cy="200.0" r="38.0" fill="var(--sun)"/></svg>
+      <img src="{{ domov.photo|url }}" alt="{{ domov.photo_alt }}">
+      {% if domov.caption %}<figcaption>{{ domov.caption }}</figcaption>{% endif %}
+    </figure>
+  </section>
+
+  {% if domov.featured.show %}
+  <section class="retreat">
+    <div class="sh sh-zapad" aria-hidden="true"><b class="slnko"></b><b class="hz"></b><b class="r1"></b><b class="r2"></b></div>
+    <div class="txt">
+      <h2>{{ domov.featured.heading }}</h2>
+      <div>
+        <ul>{% for f in domov.featured.facts %}<li>{{ f }}</li>{% endfor %}</ul>
+        <a class="pill" href="{{ domov.featured.link }}">{{ domov.featured.button }}</a>
+      </div>
+    </div>
+    <div class="art"><img src="{{ domov.featured.photo|url }}" alt="{{ domov.featured.photo_alt }}" loading="lazy"></div>
+  </section>
+  {% endif %}
+
+  <section class="sec" id="about">
+    <svg class="sh sh-dvoj" data-drift="-0.05" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="170" fill="none" stroke="var(--sun)" stroke-width="34"/><circle cx="200" cy="200" r="99" fill="none" stroke="var(--sun)" stroke-width="34"/></svg>
+    <h2 class="s">{{ domov.about.heading }}</h2>
+
+    <div class="people gapt">
+      {% for o in domov.about.people %}<div>
+        <figure><img src="{{ o.photo|url }}" alt="{{ o.photo_alt }}" loading="lazy"></figure>
+        <h3>{{ o.name }}</h3>
+        <p class="styles">{{ o.styles }}</p>
+        <p>{{ o.bio }}</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="strip gapt">
+      {% for m in domov.about.strip %}{% if m.media|video %}<video src="{{ m.media|url }}" poster="{{ m.media|poster }}" autoplay muted loop playsinline preload="metadata" aria-label="Video: {{ m.alt }}"></video>{% else %}<img src="{{ m.media|url }}" alt="{{ m.alt }}" loading="lazy">{% endif %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="sec loud" id="classes">
+    <h2 class="s">{{ domov.classes.heading }}</h2>
+
+    <div class="two gapt">
+      <div>
+      <div class="timetable">
+        <div class="label"><span>In the studio</span><span>Dance and yoga</span></div>
+        <div class="empty" hidden>
+          <p class="big">New dates soon.</p>
+          <p>Book a private class in the meantime, or <a class="u" href="{{ spolocne.instagram }}" target="_blank" rel="noopener">follow us on Instagram</a> to hear first.</p>
+        </div>
+      </div>
+
+      <div class="offers">
+        <div>
+          <h3>{{ domov.classes.private_title }}</h3>
+          <p>{{ domov.classes.private_text }}</p>
+          <a class="pill" id="private-link" href="book.html?class=Private%20class">{{ domov.classes.private_button }}</a>
+        </div>
+        <div>
+          <h3>{{ domov.classes.online_title }}{% if domov.classes.online_tag %} <span class="tag">{{ domov.classes.online_tag }}</span>{% endif %}</h3>
+          <p>{{ domov.classes.online_text }}</p>
+        </div>
+      </div>
+
+      <svg class="beat" viewBox="0 62 600 215" aria-hidden="true"><rect x="9.2" y="157.0" width="27.7" height="26.0" rx="13.8" fill="var(--teal)"/><rect x="55.4" y="144.6" width="27.7" height="50.8" rx="13.8" fill="var(--teal)"/><rect x="101.5" y="99.7" width="27.7" height="140.5" rx="13.8" fill="var(--teal)"/><rect x="147.7" y="122.4" width="27.7" height="95.1" rx="13.8" fill="var(--teal)"/><rect x="193.8" y="71.1" width="27.7" height="197.9" rx="13.8" fill="var(--teal)"/><rect x="240.0" y="78.7" width="27.7" height="182.6" rx="13.8" fill="var(--teal)"/><rect x="286.2" y="108.0" width="27.7" height="124.1" rx="13.8" fill="var(--teal)"/><rect x="332.3" y="64.4" width="27.7" height="211.2" rx="13.8" fill="var(--teal)"/><rect x="378.5" y="117.0" width="27.7" height="106.1" rx="13.8" fill="var(--teal)"/><rect x="424.6" y="94.3" width="27.7" height="151.3" rx="13.8" fill="var(--teal)"/><rect x="470.8" y="134.1" width="27.7" height="71.9" rx="13.8" fill="var(--teal)"/><rect x="516.9" y="146.8" width="27.7" height="46.4" rx="13.8" fill="var(--teal)"/><rect x="563.1" y="157.0" width="27.7" height="26.0" rx="13.8" fill="var(--teal)"/></svg>
+      </div>
+      <div class="media">
+        <figure class="shaped"><svg class="sh sh-kroky" viewBox="0 0 400 270" aria-hidden="true"><circle cx="40.0" cy="236.0" r="12.0" fill="var(--wine)"/><circle cx="115.0" cy="161.5" r="18.5" fill="var(--wine)"/><circle cx="190.0" cy="151.0" r="25.0" fill="var(--wine)"/><circle cx="265.0" cy="76.5" r="31.5" fill="var(--wine)"/><circle cx="340.0" cy="66.0" r="38.0" fill="var(--wine)"/></svg>{% if domov.classes.video|video %}<video src="{{ domov.classes.video|url }}" poster="{{ domov.classes.video|poster }}" autoplay muted loop playsinline preload="metadata" aria-label="Video: {{ domov.classes.video_alt }}"></video>{% else %}<img src="{{ domov.classes.video|url }}" alt="{{ domov.classes.video_alt }}" loading="lazy">{% endif %}</figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="retreats">
+    <svg class="sh sh-trasa" data-drift="-0.04" viewBox="0 0 600 200" aria-hidden="true"><circle cx="12.0" cy="176.1" r="4.5" fill="var(--wine)"/><circle cx="39.4" cy="173.7" r="4.5" fill="var(--wine)"/><circle cx="66.9" cy="168.2" r="4.5" fill="var(--wine)"/><circle cx="94.3" cy="159.8" r="4.5" fill="var(--wine)"/><circle cx="121.7" cy="148.9" r="4.5" fill="var(--wine)"/><circle cx="149.1" cy="136.2" r="4.5" fill="var(--wine)"/><circle cx="176.6" cy="122.7" r="4.5" fill="var(--wine)"/><circle cx="204.0" cy="109.3" r="4.5" fill="var(--wine)"/><circle cx="231.4" cy="97.1" r="4.5" fill="var(--wine)"/><circle cx="258.9" cy="87.0" r="4.5" fill="var(--wine)"/><circle cx="286.3" cy="79.6" r="4.5" fill="var(--wine)"/><circle cx="313.7" cy="75.2" r="4.5" fill="var(--wine)"/><circle cx="341.1" cy="73.8" r="4.5" fill="var(--wine)"/><circle cx="368.6" cy="75.2" r="4.5" fill="var(--wine)"/><circle cx="396.0" cy="78.7" r="4.5" fill="var(--wine)"/><circle cx="423.4" cy="83.4" r="4.5" fill="var(--wine)"/><circle cx="450.9" cy="88.4" r="4.5" fill="var(--wine)"/><circle cx="478.3" cy="92.6" r="4.5" fill="var(--wine)"/><circle cx="505.7" cy="95.1" r="4.5" fill="var(--wine)"/><circle cx="533.1" cy="95.1" r="4.5" fill="var(--wine)"/><circle cx="560.6" cy="92.3" r="4.5" fill="var(--wine)"/><circle cx="588.0" cy="86.3" r="17.0" fill="var(--teal)"/></svg>
+    <h2 class="s">{{ domov.retreats.heading }}</h2>
+
+    <div class="cards2 gapt">
+      {% for c in domov.retreats.cards %}<a href="{{ c.link }}">
+        <img class="tile" src="{{ c.photo|url }}" alt="{{ c.photo_alt }}" loading="lazy">
+        <div class="cap"><h3>{{ c.title }}</h3><span>{{ c.when }}</span></div>
+        <p>{{ c.text }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="news" id="signup">
+    <p class="serif">{{ domov.newsletter }}</p>
+    <form name="newsletter" method="POST" data-form="newsletter" data-ok="You're on the list.">
+      <input type="email" name="email" required placeholder="name@email.com" aria-label="Email">
+      <button class="pill">Sign up</button>
+      <p class="msg" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <svg class="sh sh-mesiac" viewBox="0 0 360 60" aria-hidden="true"><g fill="var(--teal)"><path d="M30,4 A26,26 0 0 1 30,56 A15.6,26 0 0 0 30,4Z"/><path d="M105,4 A26,26 0 0 1 105,56 A6.2,26 0 0 0 105,4Z"/><path d="M180,4 A26,26 0 0 1 180,56 A0.0,26 0 0 1 180,4Z"/><path d="M255,4 A26,26 0 0 1 255,56 A11.4,26 0 0 1 255,4Z"/><circle cx="330" cy="30" r="26"/></g></svg>
+  <div class="big" role="img" aria-label="Universoul"></div>
+  <div class="meta"><span>{{ spolocne.tagline }}</span><a href="{{ spolocne.instagram }}" target="_blank" rel="noopener">Instagram</a><a href="mailto:{{ spolocne.email }}">{{ spolocne.email }}</a></div>
+</footer>
+
+<script src="site.js?v={{ v.js }}"></script>
+</body>
+</html>

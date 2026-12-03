@@ -1,0 +1,62 @@
+{
+  "title": "Ceylon, Sri Lanka",
+  "intro": "14 days of travel, surf, dance and rest.",
+  "facts_label": "The retreat",
+  "facts": [
+    { "label": "Dates", "value": "February 18 to March 4, 2027" },
+    { "label": "Length", "value": "14 days" },
+    { "label": "Where", "value": "Around the island, then Kiula" },
+    { "label": "Deposit", "value": "€300 to secure your spot" },
+    { "label": "Price", "value": "On request" }
+  ],
+  "photo": "img/sri-lanka-1.jpg",
+  "photo_alt": "A train crossing the Nine Arch Bridge through the jungle in Ella",
+  "lead": "Join us for two weeks of adventure, ocean, movement and deep rest. We explore the island together, spend a few days by the waves, and then slow all the way down at our Balance Breeze Villa.",
+  "video": "video/sri-lanka.mp4",
+  "video_alt": "The Sri Lanka retreat, from the hills to the coast",
+  "parts": [
+    {
+      "when": "Days 1 to 5",
+      "heading": "Traveling around Sri Lanka",
+      "text": "Colombo, Kandy, Temple of the Tooth, Ramboda Falls, Nuwara Eliya, Lipton's Seat, Ella, Little Adam's Peak, Nine Arch Bridge, Diyaluma Falls.",
+      "list": [],
+      "note": "Included: accommodation with breakfast, all transport during the program, professional guide, entrance fees."
+    },
+    {
+      "when": "Days 6 to 8",
+      "heading": "Hiriketiya and surf",
+      "text": "Accommodation with breakfast and free time by the ocean.",
+      "list": [],
+      "note": "Surfing and excursions are optional, based on your interest, and not included in the price."
+    },
+    {
+      "when": "Days 9 to 14",
+      "heading": "Relax at Balance Breeze Villa, Kiula",
+      "text": "A calmer, more relaxing part of the journey begins here.",
+      "list": [
+        "Beautiful accommodation at our Balance Breeze Villa",
+        "Full board: rich breakfasts, lunches and dinners",
+        "Fresh fruit juices",
+        "Healthy Ayurveda-inspired dessert with every lunch and dinner",
+        "3 × one-hour Ayurvedic massage in our new clay Ayurvedic center",
+        "Dance, yoga and meditation classes",
+        "Sunrise bird watching at the Kalametiya bird sanctuary lagoon",
+        "Sunset trip to Godavaya Beach",
+        "Visit to a local Buddhist temple",
+        "Wandering and exploring the surroundings",
+        "Relaxing in the resort's garden"
+      ],
+      "note": ""
+    },
+    {
+      "when": "Not included",
+      "heading": "",
+      "text": "Flights, safari and individual activities such as surf lessons or zipline.",
+      "list": [],
+      "note": ""
+    }
+  ],
+  "apply_heading": "Save your spot",
+  "apply_text": "Tell us a little about you. We'll write back with the price, the detailed day-by-day program and how to book.",
+  "deposit_check": "I understand that a €300 deposit is required to secure my spot."
+}

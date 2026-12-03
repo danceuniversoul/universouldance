@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ slovakia.title }} retreat – Universoul</title>
+<meta name="description" content="{{ slovakia.title }}: {{ slovakia.intro }}">
+<meta name="theme-color" content="#F9E3C7">
+<link rel="icon" href="img/ikona.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:image" content="https://universouldance.com/{{ spolocne.share_photo|url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v={{ v.css }}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <a class="logo" href="index.html" aria-label="Universoul"></a>
+  <nav class="menu">
+    <a class="h" href="index.html">Home</a>
+    <a href="index.html#about">About us</a>
+    <a href="index.html#classes">Dance classes</a>
+    <a href="index.html#retreats" aria-current="page">Retreats</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="top">
+    <div>
+      <h1>{{ slovakia.title }}</h1>
+      <p class="note small">{{ slovakia.intro }}</p>
+
+      <div class="now signup">
+        <div class="label"><span>{{ slovakia.form_label }}</span></div>
+        <form class="f" name="retreat-slovakia" method="POST" data-form="retreat-slovakia" data-ok="Thank you. We'll let you know.">
+          <p class="hp" aria-hidden="true"><label>Leave empty <input name="site" tabindex="-1" autocomplete="off"></label></p>
+          <label>Name <input name="name" required autocomplete="name"></label>
+          <label>Email <input type="email" name="email" required autocomplete="email"></label>
+          <button class="pill">{{ slovakia.button }}</button>
+          <p class="msg" role="status"></p>
+        </form>
+      </div>
+    </div>
+    <figure class="shaped"><svg class="sh sh-obluky" data-drift="-0.05" viewBox="0 0 500 262" aria-hidden="true"><path d="M20.0,260 A230.0,230.0 0 0 1 480.0,260" fill="none" stroke="var(--teal)" stroke-width="30"/><path d="M68.0,260 A182.0,182.0 0 0 1 432.0,260" fill="none" stroke="var(--sun)" stroke-width="30"/><path d="M116.0,260 A134.0,134.0 0 0 1 384.0,260" fill="none" stroke="var(--teal)" stroke-width="30"/></svg><img src="{{ slovakia.photo|url }}" alt="{{ slovakia.photo_alt }}"></figure>
+  </section>
+
+  {% if slovakia.gallery %}
+  <section class="sec">
+    <div class="label"><span>{{ slovakia.gallery_label }}</span></div>
+    <div class="gallery">
+      {% for m in slovakia.gallery %}{% if m.media|video %}<video src="{{ m.media|url }}" poster="{{ m.media|poster }}" autoplay muted loop playsinline preload="metadata" aria-label="Video: {{ m.alt }}"></video>{% else %}<img src="{{ m.media|url }}" alt="{{ m.alt }}" loading="lazy">{% endif %}
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if slovakia.instagram %}
+  <section class="sec">
+    <div class="label"><span>{{ slovakia.instagram_label }}</span></div>
+    <div class="ig">
+      {% for i in slovakia.instagram %}{% if i.link|ig %}<blockquote class="instagram-media" data-instgrm-permalink="{{ i.link|ig }}" data-instgrm-version="14"><a href="{{ i.link|ig }}" target="_blank" rel="noopener">Watch on Instagram</a></blockquote>{% endif %}
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</main>
+
+<footer>
+  <svg class="sh sh-mesiac" viewBox="0 0 360 60" aria-hidden="true"><g fill="var(--teal)"><path d="M30,4 A26,26 0 0 1 30,56 A15.6,26 0 0 0 30,4Z"/><path d="M105,4 A26,26 0 0 1 105,56 A6.2,26 0 0 0 105,4Z"/><path d="M180,4 A26,26 0 0 1 180,56 A0.0,26 0 0 1 180,4Z"/><path d="M255,4 A26,26 0 0 1 255,56 A11.4,26 0 0 1 255,4Z"/><circle cx="330" cy="30" r="26"/></g></svg>
+  <div class="big" role="img" aria-label="Universoul"></div>
+  <div class="meta"><a href="index.html#retreats">All retreats</a><a href="{{ spolocne.instagram }}" target="_blank" rel="noopener">Instagram</a><a href="mailto:{{ spolocne.email }}">{{ spolocne.email }}</a></div>
+</footer>
+
+<script src="site.js?v={{ v.js }}"></script>
+{% if slovakia.instagram %}<script async src="https://www.instagram.com/embed.js"></script>{% endif %}
+</body>
+</html>

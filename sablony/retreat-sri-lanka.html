@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ sri_lanka.title }} retreat – Universoul</title>
+<meta name="description" content="{{ sri_lanka.title }}: {{ sri_lanka.intro }}">
+<meta name="theme-color" content="#F9E3C7">
+<link rel="icon" href="img/ikona.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:image" content="https://universouldance.com/{{ spolocne.share_photo|url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v={{ v.css }}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <a class="logo" href="index.html" aria-label="Universoul"></a>
+  <nav class="menu">
+    <a class="h" href="index.html">Home</a>
+    <a href="index.html#about">About us</a>
+    <a href="index.html#classes">Dance classes</a>
+    <a href="index.html#retreats" aria-current="page">Retreats</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="top">
+    <div>
+      <h1>{{ sri_lanka.title }}</h1>
+      <p class="note small">{{ sri_lanka.intro }}</p>
+
+      <div class="now facts">
+        <div class="label"><span>{{ sri_lanka.facts_label }}</span><a class="u" href="#apply">{{ sri_lanka.apply_heading }}</a></div>
+        {% for f in sri_lanka.facts %}<div class="item"><span class="d">{{ f.label }}</span><span class="t">{{ f.value }}</span></div>
+        {% endfor %}
+      </div>
+    </div>
+    <figure class="shaped"><svg class="sh sh-vlny" data-drift="-0.06" viewBox="0 0 500 260" aria-hidden="true"><path d="M10,77.6L18,78.0L26,77.5L34,76.2L42,74.1L50,71.4L58,68.1L66,64.4L74,60.5L82,56.6L90,52.8L98,49.4L106,46.5L114,44.3L122,42.7L130,42.0L138,42.2L146,43.2L154,45.0L162,47.5L170,50.6L178,54.2L186,58.0L194,62.0L202,65.8L210,69.4L218,72.5L226,75.0L234,76.8L242,77.8L250,78.0L258,77.3L266,75.7L274,73.5L282,70.6L290,67.2L298,63.4L306,59.5L314,55.6L322,51.9L330,48.6L338,45.9L346,43.8L354,42.5L362,42.0L370,42.4L378,43.6L386,45.6L394,48.3L402,51.5L410,55.1L418,59.0L426,62.9L434,66.7L442,70.2L450,73.2L458,75.5L466,77.1L474,77.9L482,77.9L490,77.0" fill="none" stroke="var(--teal)" stroke-width="16" stroke-linecap="round"/><path d="M10,141.0L18,137.6L26,133.9L34,130.0L42,126.1L50,122.4L58,119.0L66,116.2L74,114.0L82,112.6L90,112.0L98,112.3L106,113.4L114,115.3L122,117.9L130,121.1L138,124.7L146,128.5L154,132.5L162,136.3L170,139.8L178,142.8L186,145.3L194,147.0L202,147.9L210,147.9L218,147.1L226,145.5L234,143.2L242,140.2L250,136.7L258,132.9L266,129.0L274,125.1L282,121.5L290,118.3L298,115.6L306,113.6L314,112.4L322,112.0L330,112.5L338,113.8L346,115.9L354,118.6L362,121.9L370,125.6L378,129.5L386,133.4L394,137.2L402,140.6L410,143.5L418,145.7L426,147.3L434,148.0L442,147.8L450,146.8L458,145.0L466,142.5L474,139.4L482,135.8L490,132.0" fill="none" stroke="var(--teal)" stroke-width="16" stroke-linecap="round"/><path d="M10,191.9L18,188.6L26,185.9L34,183.8L42,182.5L50,182.0L58,182.4L66,183.6L74,185.6L82,188.3L90,191.5L98,195.1L106,199.0L114,202.9L122,206.7L130,210.2L138,213.2L146,215.5L154,217.1L162,217.9L170,217.9L178,217.0L186,215.3L194,212.8L202,209.8L210,206.3L218,202.5L226,198.5L234,194.7L242,191.1L250,187.9L258,185.3L266,183.4L274,182.3L282,182.0L290,182.6L298,184.0L306,186.2L314,189.0L322,192.4L330,196.1L338,200.0L346,203.9L354,207.6L362,211.0L370,213.8L378,216.0L386,217.4L394,218.0L402,217.7L410,216.6L418,214.7L426,212.1L434,208.9L442,205.3L450,201.5L458,197.5L466,193.7L474,190.2L482,187.2L490,184.7" fill="none" stroke="var(--teal)" stroke-width="16" stroke-linecap="round"/></svg><img src="{{ sri_lanka.photo|url }}" alt="{{ sri_lanka.photo_alt }}"></figure>
+  </section>
+
+  <section class="sec">
+    <div class="two intro">
+      <p class="lead">{{ sri_lanka.lead }}</p>
+      {% if sri_lanka.video|video %}<video class="reel" src="{{ sri_lanka.video|url }}" poster="{{ sri_lanka.video|poster }}" autoplay muted loop playsinline controls preload="metadata" aria-label="Video: {{ sri_lanka.video_alt }}"></video>{% else %}{% if sri_lanka.video %}<img class="reel" src="{{ sri_lanka.video|url }}" alt="{{ sri_lanka.video_alt }}" loading="lazy">{% endif %}{% endif %}
+    </div>
+  </section>
+
+  <section class="sec">
+    {% for t in sri_lanka.parts %}<div class="part">
+      <span class="n">{{ t.when }}</span>
+      <div>
+        {% if t.heading %}<h2>{{ t.heading }}</h2>{% endif %}
+        {% if t.text %}<p{% if not t.heading %} style="margin-top:0"{% endif %}>{{ t.text }}</p>{% endif %}
+        {% if t.list %}<ul>
+          {% for li in t.list %}<li>{{ li }}</li>
+          {% endfor %}
+        </ul>{% endif %}
+        {% if t.note %}<p class="inc">{{ t.note }}</p>{% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </section>
+
+  <section class="sec" id="apply">
+    <div class="two">
+      <div>
+        <h2 class="s">{{ sri_lanka.apply_heading }}</h2>
+        <p class="note" style="margin-top:14px;max-width:26em">{{ sri_lanka.apply_text }}</p>
+      </div>
+      <form class="f" name="retreat-sri-lanka" method="POST" data-form="retreat-sri-lanka" data-ok="Thank you. We'll write back with the price and the full program.">
+        <p class="hp" aria-hidden="true"><label>Leave empty <input name="site" tabindex="-1" autocomplete="off"></label></p>
+        <label>Name <input name="name" required autocomplete="name"></label>
+        <label>Email <input type="email" name="email" required autocomplete="email"></label>
+        <label>Instagram, Facebook or WhatsApp (optional) <input name="contact"></label>
+        <label>Your why? <span class="hint">A few lines on what draws you to this retreat.</span> <textarea name="why" required></textarea></label>
+        <label class="check"><input type="checkbox" name="deposit" value="yes" required><span>{{ sri_lanka.deposit_check }}</span></label>
+        <button class="pill">Send my application</button>
+        <p class="msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <svg class="sh sh-mesiac" viewBox="0 0 360 60" aria-hidden="true"><g fill="var(--teal)"><path d="M30,4 A26,26 0 0 1 30,56 A15.6,26 0 0 0 30,4Z"/><path d="M105,4 A26,26 0 0 1 105,56 A6.2,26 0 0 0 105,4Z"/><path d="M180,4 A26,26 0 0 1 180,56 A0.0,26 0 0 1 180,4Z"/><path d="M255,4 A26,26 0 0 1 255,56 A11.4,26 0 0 1 255,4Z"/><circle cx="330" cy="30" r="26"/></g></svg>
+  <div class="big" role="img" aria-label="Universoul"></div>
+  <div class="meta"><a href="index.html#retreats">All retreats</a><a href="{{ spolocne.instagram }}" target="_blank" rel="noopener">Instagram</a><a href="mailto:{{ spolocne.email }}">{{ spolocne.email }}</a></div>
+</footer>
+
+<script src="site.js?v={{ v.js }}"></script>
+</body>
+</html>
