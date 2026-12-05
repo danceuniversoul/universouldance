@@ -3,16 +3,10 @@
 
 media:
   - name: photos
-    label: Photos
+    label: Photos and videos
     input: img
     output: img
-    extensions: [jpg, jpeg, png, webp]
-    rename: safe
-  - name: videos
-    label: Videos
-    input: video
-    output: video
-    extensions: [mp4, mov, m4v, jpg, jpeg]
+    extensions: [jpg, jpeg, png, webp, mp4, mov, m4v]
     rename: safe
 
 components:
@@ -43,6 +37,25 @@ content:
       - { name: photo, component: photo, label: Main photo }
       - { name: photo_alt, component: alt }
       - { name: caption, label: Text under the main photo, type: string }
+      - name: gift
+        label: Gift card (button under Coming up + pop-up)
+        description: Orders come by email to danceuniversoul@gmail.com. Mishka replies with how to pay.
+        type: object
+        fields:
+          - { name: show, label: Show the gift card button, type: boolean }
+          - { name: button, label: Button text, type: string }
+          - { name: heading, label: Pop-up headline, type: string }
+          - { name: text, label: Pop-up text, type: text }
+          - name: cards
+            label: Gift cards
+            type: object
+            list: { min: 1, max: 4, collapsible: { collapsed: true, summary: "{fields.amount}" } }
+            fields:
+              - { name: amount, label: Amount (e.g. $50), type: string }
+              - { name: note, label: Small line under the amount (optional), type: string }
+          - { name: valid, label: How long it is valid, type: string }
+          - { name: send, label: Send button, type: string }
+          - { name: thanks, label: Message after sending, type: text }
       - name: featured
         label: Big retreat box (green)
         type: object

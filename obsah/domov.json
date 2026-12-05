@@ -4,10 +4,37 @@
   "photo": "img/duo-blue.jpg",
   "photo_alt": "Mishka and Rama posing on a street in front of a blue wall",
   "caption": "Mishka and Rama.",
+  "gift": {
+    "show": true,
+    "button": "Gift a dance class with us",
+    "heading": "Give someone a dance class",
+    "text": "A gift card for house dance or yoga with Mishka and Rama. It works for classes in the studio and for private classes.",
+    "cards": [
+      {
+        "amount": "$50",
+        "note": ""
+      },
+      {
+        "amount": "$100",
+        "note": ""
+      },
+      {
+        "amount": "$200",
+        "note": ""
+      }
+    ],
+    "valid": "Valid for 12 months from the day you buy it.",
+    "send": "Order the gift card",
+    "thanks": "Thank you! Mishka will email you soon with how to pay and then send you the gift card."
+  },
   "featured": {
     "show": true,
     "heading": "Two weeks in Sri Lanka. We travel the island, surf, dance and then slow all the way down.",
-    "facts": ["Feb 18 to Mar 4, 2027", "14 days", "Balance Breeze Villa, Kiula"],
+    "facts": [
+      "Feb 18 to Mar 4, 2027",
+      "14 days",
+      "Balance Breeze Villa, Kiula"
+    ],
     "button": "See the retreat",
     "link": "retreat-sri-lanka.html",
     "photo": "img/sri-lanka-1.jpg",
@@ -32,10 +59,22 @@
       }
     ],
     "strip": [
-      { "media": "img/duo-back.jpg", "alt": "Mishka and Rama back to back in a garden" },
-      { "media": "video/night-duo.mp4", "alt": "Mishka and Rama dancing together at night" },
-      { "media": "video/freestyle.mp4", "alt": "Mishka freestyling on a checkered terrace in the park" },
-      { "media": "img/mishka.jpg", "alt": "Mishka in tree pose in the studio" }
+      {
+        "media": "img/duo-back.jpg",
+        "alt": "Mishka and Rama back to back in a garden"
+      },
+      {
+        "media": "img/night-duo.mp4",
+        "alt": "Mishka and Rama dancing together at night"
+      },
+      {
+        "media": "img/freestyle.mp4",
+        "alt": "Mishka freestyling on a checkered terrace in the park"
+      },
+      {
+        "media": "img/mishka.jpg",
+        "alt": "Mishka in tree pose in the studio"
+      }
     ]
   },
   "classes": {
@@ -46,7 +85,7 @@
     "online_title": "Online",
     "online_tag": "Coming soon",
     "online_text": "Recorded classes you can take at home, any time.",
-    "video": "video/class.mp4",
+    "video": "img/class.mp4",
     "video_alt": "A house dance class in the studio"
   },
   "retreats": {

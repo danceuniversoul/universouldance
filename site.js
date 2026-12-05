@@ -325,3 +325,17 @@ if (priv && CALENDLY_URL) {
   addEventListener('resize', run);
   run();
 })();
+
+// Small pop-up windows (e.g. the gift card): a button with data-open="id" opens <dialog id="id">.
+// Closes with the ×, the Esc key or a click outside the window.
+document.querySelectorAll('[data-open]').forEach(btn => {
+  const d = document.getElementById(btn.dataset.open);
+  if (!d || !d.showModal) return;
+  btn.addEventListener('click', () => {
+    const msg = d.querySelector('.msg');
+    if (msg) { msg.textContent = ''; msg.classList.remove('err'); }
+    d.showModal();
+  });
+  d.querySelectorAll('[data-close]').forEach(x => x.addEventListener('click', () => d.close()));
+  d.addEventListener('click', e => { if (e.target === d) d.close(); });
+});

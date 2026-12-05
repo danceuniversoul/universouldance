@@ -37,6 +37,7 @@
       <div class="now" id="coming-up">
         <div class="label"><span>Coming up</span><a class="u" href="#classes">All classes</a></div>
         <p class="empty" hidden>New dates soon. <a class="u" href="book.html?class=Private%20class">Book a private class</a></p>      </div>
+      {% if domov.gift.show %}<button type="button" class="pill gift-open" data-open="gift" aria-haspopup="dialog">{{ domov.gift.button }}</button>{% endif %}
     </div>
 
     <figure class="shaped">
@@ -136,6 +137,31 @@
     </form>
   </section>
 </main>
+
+{% if domov.gift.show %}
+<dialog class="pop" id="gift" aria-labelledby="gift-title">
+  <button type="button" class="x" data-close aria-label="Close">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+  </button>
+  <h2 id="gift-title">{{ domov.gift.heading }}</h2>
+  <p>{{ domov.gift.text }}</p>
+  <form class="f" name="gift-card" method="POST" data-form="gift-card" data-ok="{{ domov.gift.thanks }}">
+    <p class="hp" aria-hidden="true"><label>Leave empty <input name="site" tabindex="-1" autocomplete="off"></label></p>
+    <fieldset class="amounts">
+      <legend>Pick a card</legend>
+      {% for c in domov.gift.cards %}<label><input type="radio" name="card" value="{{ c.amount }}" required><b>{{ c.amount }}</b>{% if c.note %}<small>{{ c.note }}</small>{% endif %}</label>
+      {% endfor %}
+    </fieldset>
+    <p class="valid">{{ domov.gift.valid }}</p>
+    <label>Your name <input name="name" required autocomplete="name"></label>
+    <label>Your email <input type="email" name="email" required autocomplete="email"></label>
+    <label>Who is it for? (optional) <input name="for"></label>
+    <label>A message for them (optional) <textarea name="note" rows="2"></textarea></label>
+    <button class="pill">{{ domov.gift.send }}</button>
+    <p class="msg" role="status"></p>
+  </form>
+</dialog>
+{% endif %}
 
 <footer>
   <svg class="sh sh-mesiac" viewBox="0 0 360 60" aria-hidden="true"><g fill="var(--teal)"><path d="M30,4 A26,26 0 0 1 30,56 A15.6,26 0 0 0 30,4Z"/><path d="M105,4 A26,26 0 0 1 105,56 A6.2,26 0 0 0 105,4Z"/><path d="M180,4 A26,26 0 0 1 180,56 A0.0,26 0 0 1 180,4Z"/><path d="M255,4 A26,26 0 0 1 255,56 A11.4,26 0 0 1 255,4Z"/><circle cx="330" cy="30" r="26"/></g></svg>
