@@ -11,16 +11,13 @@
     "text": "A gift card for house dance or yoga with Mishka and Rama. It works for classes in the studio and for private classes.",
     "cards": [
       {
-        "amount": "$50",
-        "note": ""
+        "amount": "$50"
       },
       {
-        "amount": "$100",
-        "note": ""
+        "amount": "$100"
       },
       {
-        "amount": "$200",
-        "note": ""
+        "amount": "$200"
       }
     ],
     "valid": "Valid for 12 months from the day you buy it.",
@@ -45,15 +42,15 @@
     "people": [
       {
         "name": "Mishka",
-        "styles": "House and yoga",
-        "bio": "From Slovakia to the Bay Area, by way of five years with Brownies in Prague and a decade of partner dance. Today she teaches house and yoga, and every summer she takes a group up into the Slovak mountains for the Elevation retreat.",
+        "styles": "House Dance, Brazilian Zouk, Hustle Yoga",
+        "bio": "Michaela Hlinkova is a professional dancer from Slovakia based out of the Bay Area, making a name for herself in House Dance as a mover, teacher, and choreographer, and as a Brazilian Zouk and Latin Hustle dancer. She is a certified yoga teacher and the founder of Elevation Summer Dance Retreat. Michaela has invested most of her life in dance and movement, and holds deep gratitude for everything dance has brought her. She invites you to explore how movement and community can enrich your life.",
         "photo": "img/mishka-portrait.jpg",
         "photo_alt": "Mishka"
       },
       {
         "name": "Rama",
-        "styles": "House",
-        "bio": "Bay Area based, 18 years in street dance and house at the heart of it. He learned from the pioneers in New York, battled his way to the Juste Debout Finals in Paris, and has been teaching weekly classes for 13 years.",
+        "styles": "House Dance, Hip Hop, Hustle",
+        "bio": "California, who's been living and breathing street dance for 17 years. House Dance is home for him, but his movement is shaped by everything from Hip Hop to African styles and Capoeira.\nWhat stands out most about Rama isn't his titles — it's the way he shows up for community. He's spent over a decade teaching and holding down the Bay Area scene, while always training and staying curious. He has battled across the US, Latin America, and Europe, competing at the Juste Debout Finals in Paris, and more recently he's been teaching and connecting with dancers in Peru, Colombia, and Mexico.",
         "photo": "img/rama-jump.jpg",
         "photo_alt": "Rama mid-move in front of a red roof"
       }
