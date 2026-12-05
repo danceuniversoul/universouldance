@@ -64,10 +64,6 @@
     ],
     "strip": [
       {
-        "media": "img/duo-back.jpg",
-        "alt": "Mishka and Rama back to back in a garden"
-      },
-      {
         "media": "img/night-duo.mp4",
         "alt": "Mishka and Rama dancing together at night"
       },
@@ -78,6 +74,10 @@
       {
         "media": "img/mishka.jpg",
         "alt": "Mishka in tree pose in the studio"
+      },
+      {
+        "media": "img/whatsapp-video-2026-12-06-at-00-17-30.mp4",
+        "alt": "Rama comp"
       }
     ]
   },
