@@ -92,10 +92,10 @@ content:
               - { name: photo, component: photo }
               - { name: photo_alt, component: alt }
           - name: strip
-            label: Row of photos and videos
-            description: Best with exactly 4.
+            label: Photos and videos (rows of 4)
+            description: Best with 4 or 8. They fill rows of four, on the phone rows of two.
             type: object
-            list: { min: 1, max: 4, collapsible: { collapsed: true, summary: "{index}. {fields.alt}" } }
+            list: { min: 1, max: 8, collapsible: { collapsed: true, summary: "{index}. {fields.alt}" } }
             fields:
               - { name: media, component: media }
               - { name: alt, label: Description, type: string }
