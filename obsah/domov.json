@@ -8,16 +8,23 @@
     "show": true,
     "button": "Gift a dance class with us",
     "heading": "Give someone a dance class",
-    "text": "A gift card for house dance or yoga with Mishka and Rama. It works for classes in the studio and for private classes.",
+    "text": "A gift card for dance classes with Mishka and Rama. Pick a pack of studio classes or private classes.",
     "cards": [
       {
-        "amount": "$50"
+        "title": "4 classes",
+        "price": "$80"
       },
       {
-        "amount": "$100"
+        "title": "6 classes",
+        "price": "$110"
       },
       {
-        "amount": "$200"
+        "title": "1 private class",
+        "price": "$130"
+      },
+      {
+        "title": "4 private classes",
+        "price": "$480"
       }
     ],
     "valid": "Valid for 12 months from the day you buy it.",

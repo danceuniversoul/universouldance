@@ -49,10 +49,10 @@ content:
           - name: cards
             label: Gift cards
             type: object
-            list: { min: 1, max: 4, collapsible: { collapsed: true, summary: "{fields.amount}" } }
+            list: { min: 1, max: 6, collapsible: { collapsed: true, summary: "{fields.title} {fields.price}" } }
             fields:
-              - { name: amount, label: Amount (e.g. $50), type: string }
-              - { name: note, label: Small line under the amount (optional), type: string }
+              - { name: title, label: What it is (e.g. 4 classes), type: string }
+              - { name: price, label: Price (e.g. $80), type: string }
           - { name: valid, label: How long it is valid, type: string }
           - { name: send, label: Send button, type: string }
           - { name: thanks, label: Message after sending, type: text }

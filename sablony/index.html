@@ -148,8 +148,8 @@
   <form class="f" name="gift-card" method="POST" data-form="gift-card" data-ok="{{ domov.gift.thanks }}">
     <p class="hp" aria-hidden="true"><label>Leave empty <input name="site" tabindex="-1" autocomplete="off"></label></p>
     <fieldset class="amounts">
-      <legend>Pick a card</legend>
-      {% for c in domov.gift.cards %}<label><input type="radio" name="card" value="{{ c.amount }}" required><b>{{ c.amount }}</b>{% if c.note %}<small>{{ c.note }}</small>{% endif %}</label>
+      <legend>Pick a gift card</legend>
+      {% for c in domov.gift.cards %}<label><input type="radio" name="card" value="{{ c.title }} – {{ c.price }}" required><b>{{ c.title }}</b><small>{{ c.price }}</small></label>
       {% endfor %}
     </fieldset>
     <p class="valid">{{ domov.gift.valid }}</p>
